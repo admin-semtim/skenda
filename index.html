@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SKENDA | Beranda</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <nav class="navbar bg-white border-bottom px-3">
+    <span class="navbar-brand h6 mb-0">SKENDA</span>
+    <div class="d-flex align-items-center gap-2">
+      <span class="small text-secondary" id="infoUser">-</span>
+      <button class="btn btn-sm btn-outline-secondary" id="btnKeluar">Keluar</button>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <div id="pesanGanti" class="alert alert-warning small d-none">
+      Anda wajib mengganti password. Fitur ganti password akan tersedia pada tahap berikutnya.
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h6 mb-3">Data guru dan tendik</h2>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>No</th>
+                <th>Nama</th>
+                <th>NIP</th>
+                <th>Jabatan</th>
+                <th>Jenis tugas</th>
+                <th>Kelas</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyGuru">
+              <tr><td colspan="6" class="text-center text-secondary py-4">Memuat data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/guru.js"></script>
+  <script>
+    if (SKENDA_API.wajibLogin()) {
+      var user = SKENDA_API.ambilUser() || {};
+      document.getElementById('infoUser').textContent = (user.nama || user.username) + ', ' + user.role;
+      if (user.wajibGantiPassword) {
+        document.getElementById('pesanGanti').classList.remove('d-none');
+      }
+      document.getElementById('btnKeluar').addEventListener('click', function () {
+        SKENDA_API.logout().then(function () { window.location.replace('login.html'); });
+      });
+      muatDataGuru();
+    }
+  </script>
+</body>
+</html>
